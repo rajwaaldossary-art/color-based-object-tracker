@@ -1,0 +1,79 @@
+
+E1 Baseline (Table 8)
+  frames 150, detections 100%, correct 100%
+  mean 2.36 px, std 3.98 px, max 20.48 px
+  frames 39-60 (near distractor): mean 9.25 px
+  other frames: mean 1.18 px (max 1.98 px)
+
+E2 Scenario study (Table 9)
+  Scenario                             correct  any    error  contours  time
+  S1 Plain background, normal light    100.0  100.0   1.18     1.0   3.17
+  S2 Cluttered background              100.0  100.0   1.24     6.6   3.38
+  S3 Dim light, fixed thresholds         0.0    0.0      -     1.0   3.40
+  S4 Dim light, re-tuned thresholds    100.0  100.0   1.06     1.0   3.41
+  S5 Fast movement (motion blur)       100.0  100.0   1.20     1.0   3.73
+  S6 Same-size green distractor         77.3  100.0   3.14     1.8   3.42
+  S7 Larger green distractor             6.0  100.0  14.52     1.8   3.05
+
+E3 Preset colors (Table 10)
+  red     correct 100.0%  error 0.90 px  time 3.26 ms
+  green   correct 100.0%  error 1.18 px  time 2.99 ms
+  blue    correct 100.0%  error 1.22 px  time 2.99 ms
+  yellow  correct 100.0%  error 1.19 px  time 2.78 ms
+
+E4 Morphological filtering, heavy noise, no blur (Table 11)
+  None (raw mask)    contours    1445  correct 100.0%  error 0.91 px  time 3.50 ms
+  Opening only       contours       7  correct 100.0%  error 0.75 px  time 1.26 ms
+  Closing only       contours    1386  correct 100.0%  error 1.17 px  time 4.00 ms
+  Opening + closing  contours       7  correct 100.0%  error 0.88 px  time 1.87 ms
+
+E5 Illumination (Figure 8)
+  brightness 1.00 (target V about 170)  fixed 100.0%  re-tuned 100.0%
+  brightness 0.80 (target V about 136)  fixed 100.0%  re-tuned 100.0%
+  brightness 0.60 (target V about 102)  fixed 100.0%  re-tuned 100.0%
+  brightness 0.50 (target V about  85)  fixed 100.0%  re-tuned 100.0%
+  brightness 0.40 (target V about  68)  fixed 100.0%  re-tuned 100.0%
+  brightness 0.30 (target V about  51)  fixed 100.0%  re-tuned 100.0%
+  brightness 0.25 (target V about  42)  fixed   0.0%  re-tuned 100.0%
+  brightness 0.20 (target V about  34)  fixed   0.0%  re-tuned 100.0%
+  brightness 0.15 (target V about  25)  fixed   0.0%  re-tuned 100.0%
+
+E6 Target speed (Figure 9)
+     6.5 px/frame  blur  3  correct 100.0%  error 0.45 px
+    13.1 px/frame  blur  3  correct 100.0%  error 0.45 px
+    26.1 px/frame  blur  7  correct 100.0%  error 1.15 px
+    51.3 px/frame  blur 15  correct 100.0%  error 1.27 px
+    75.6 px/frame  blur 23  correct 100.0%  error 1.13 px
+   119.6 px/frame  blur 35  correct 100.0%  error 1.22 px
+
+E7 Structuring-element size, heavy noise, no blur (Table 12)
+   1  contours  1445.1  correct 100.0%  error 0.91 px  time 3.56 ms
+   3  contours     6.6  correct 100.0%  error 0.86 px  time 1.36 ms
+   5  contours     6.6  correct 100.0%  error 0.88 px  time 1.73 ms
+   7  contours     6.5  correct 100.0%  error 0.87 px  time 2.20 ms
+   9  contours     1.9  correct 100.0%  error 0.80 px  time 3.16 ms
+  11  contours     1.0  correct 100.0%  error 0.90 px  time 4.14 ms
+  15  contours     1.0  correct 100.0%  error 4.57 px  time 6.56 ms
+
+E8 Gaussian blur vs noise level (Figure 10b)
+  blur  0: 0.44  0.44  0.44  0.58  0.91  1.12
+  blur  5: 1.03  1.15  1.11  1.01  1.02  1.03
+  blur 11: 1.26  1.23  1.19  1.12  1.11  1.09
+  blur 21: 1.23  1.30  1.25  1.17  1.14  1.11
+
+E9 MIN_AREA (Table 13)
+    200  r=8:   0%  r=15: 100%  r=25: 100%  r=35: 100%  r=45: 100%  FP 100%
+    800  r=8:   0%  r=15:   0%  r=25: 100%  r=35: 100%  r=45: 100%  FP 100%
+   2000  r=8:   0%  r=15:   0%  r=25:   0%  r=35: 100%  r=45: 100%  FP   0%
+   5000  r=8:   0%  r=15:   0%  r=25:   0%  r=35:   0%  r=45: 100%  FP   0%
+
+E10 Processing time per stage, 300 frames (Table 14)
+  Gaussian blur       1.31 ms   43.1%
+  BGR → HSV           0.28 ms    9.3%
+  inRange             0.37 ms   12.1%
+  Opening + closing   0.84 ms   27.8%
+  findContours        0.17 ms    5.5%
+  Moments + drawing   0.07 ms    2.2%
+  Total               3.03 ms  (about 330 FPS)
+
+Figures saved in results/figures/
